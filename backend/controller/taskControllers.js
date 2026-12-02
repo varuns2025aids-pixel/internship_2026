@@ -3,7 +3,7 @@ const createTask=async(req,res,next)=>{
     try{
 
         const{title,description,status,priority}=req.body;
-        const task=await Task.create({title,description,status,priority});
+        const task=await Task.create({title,description,status,priority,user:req.user._id});
         res.status(201).json(task);
     }catch(err){
         next(err);
@@ -11,7 +11,7 @@ const createTask=async(req,res,next)=>{
 }
 const getTasks=async(req,res,next)=>{
     try{
-        const tasks=await Task.find();
+        const tasks=await Task.find(user:req.user._id);
         res.status(200).json(tasks);
     }catch(err){
         next(err);
