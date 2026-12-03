@@ -1,5 +1,6 @@
 const express=require('express');
 const router=express.Router();
+const protect=require('../middleware/authMiddleware');
 const {createTask,getTasks,getTaskById,updateTask,deleteTask}=require('../controller/taskControllers');
 router.post('/create',protect,createTask);
 router.get('/all',protect,getTasks);

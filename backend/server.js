@@ -9,9 +9,15 @@ const mongoose = require('mongoose');
 const upload = require('./middleware/uploadmiddleware');
 const { uploadFile } = require('./controller/uploadController');
 app.use(helmet())
-app.use(cors({ origin: 'http://localhost:5173' }));
-
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+}));
 app.use(express.json());
+app.use('/api/ai', require('./routes/aiRoutes'));
+app.get('/api/ai', (req, res) => {
+  res.send('AI route is working!');
+});
+
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/tasks', require('./routes/taskRoutes'));
 app.post('/api/upload', upload.single('file'), uploadFile);
@@ -30,13 +36,13 @@ async function connectDB() {
     }
     await mongoose.connect(mongoUri);
     console.log('Connected to MongoDB');
-
-    app.listen(port, () => {
-      console.log(`Server is running on http://localhost:${port}`);
-    });
   } catch (err) {
     console.error('Error connecting to MongoDB:', err);
   }
 }
+
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
 
 connectDB();
