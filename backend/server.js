@@ -14,7 +14,12 @@ const { uploadFile } = require('./controller/uploadController');
 const configureChatSocket = require('./sockets/chatSockets');
 const io = new Server(server, {
   cors: {
-    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: [
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'https://internship-2026-orcin.vercel.app',
+      'https://internship-2026-1.onrender.com',
+    ],
     methods: ['GET', 'POST'],
   },
 });
@@ -26,6 +31,8 @@ app.use(helmet())
 const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'https://internship-2026-orcin.vercel.app',
+  'https://internship-2026-1.onrender.com',
   process.env.FRONTEND_ORIGIN,
 ].filter(Boolean);
 
