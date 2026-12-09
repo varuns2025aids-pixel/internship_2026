@@ -8,6 +8,8 @@ import Products from './pages/Products'
 import Task from './pages/Task'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import AI from './pages/AI'
+import LiveChat from './pages/LiveChat'
 import './App.css'
 
 const App = () => (
@@ -22,6 +24,8 @@ const App = () => (
       <Route path="/tasks" element={<Task />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/ai" element={<AI />} />
+      <Route path="/live-chat" element={<LiveChat />} />
     </Routes>
   </>
 )
