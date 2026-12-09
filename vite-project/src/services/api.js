@@ -1,6 +1,8 @@
 import axios from 'axios'
 
+const apiBaseUrl = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
+
 const API = axios.create({
-  baseURL: `${window.location.protocol}//${window.location.hostname}:3000/api`,
+  baseURL: apiBaseUrl,
 })
 export default API

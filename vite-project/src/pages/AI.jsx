@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { ArrowUp, Bot, Copy, Lightbulb, LoaderCircle, Sparkles } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-
-const API_URL = `${window.location.protocol}//${window.location.hostname}:3000/api/ai/ask`
+import API from '../services/api'
 
 const examples = [
   'Explain ACID properties with a simple database example',
@@ -29,24 +28,10 @@ const AI = () => {
     setAnswer('')
 
     try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: trimmedPrompt }),
-      })
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message || 'The AI request could not be completed.')
-      }
-
+      const { data } = await API.post('/ai/ask', { prompt: trimmedPrompt })
       setAnswer(data.answer || 'The AI returned an empty response.')
     } catch (requestError) {
-      setError(
-        requestError.message.includes('Failed to fetch')
-          ? 'Could not connect to the backend. Make sure the server is running on port 3000.'
-          : requestError.message,
-      )
+      setError(requestError.response?.data?.message || requestError.message || 'The AI request could not be completed.')
     } finally {
       setLoading(false)
     }

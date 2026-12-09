@@ -6,7 +6,7 @@ const cors = require('cors');
 const app = express();
 const server = http.createServer(app);
 const errorHandler = require('./middleware/errorMiddleware');
-const port = 3000;
+const port = process.env.PORT || 3000;
 require('dotenv').config({ path: __dirname + '/.env' });
 const mongoose = require('mongoose');
 const upload = require('./middleware/uploadmiddleware');
@@ -23,8 +23,19 @@ configureChatSocket(io);
 
 app.use(helmet())
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  process.env.FRONTEND_ORIGIN,
+].filter(Boolean);
+
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origin is not allowed by CORS'));
+  },
 }));
 app.use(express.json());
 app.use('/api/ai', require('./routes/aiRoutes'));
